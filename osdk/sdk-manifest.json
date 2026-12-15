@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-amime-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAmime",
+  "ontologySha256": "0dd2e675f77db0656ed0d91b8e56e96ee25ab4c5d65fa0e6a34b20cb4c69797a",
+  "ontologyMetadataSha256": "434cd32a57758163718392c92fcdb1087bc246081c710c6eebcd5d93cd6165f7",
+  "sdkTreeSha256": "d9d4fbb1d2011f7ab45b71b1629530afff6e66ebc4e83ad33434106c1725b7f3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d01ff47ff98ccdaecdf9b700208a75d7ada6b6610078ac43ff61270ec8f454db"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "be1b0f2d7b702619c8890fabc9f3ab74315657371b6e2e71890ec392e7c14d94"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5a6c471274ef8b82b69a895d7fdaecd85a7f0649d61d7a862a1871eade533c24"
+    },
+    {
+      "path": "sdk/ontology/actions/emitEnergySosMirror.ts",
+      "sha256": "126487fda5dec2330556fd2df348bc2b070505ae861589bd1dac93d380b69726"
+    },
+    {
+      "path": "sdk/ontology/actions/generateContingencyReport.ts",
+      "sha256": "0c7903642fcb170e9543bf39bc395af1e76dde51538c050ff47bd911a6d98324"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialUpdate.ts",
+      "sha256": "06fd8fbaab87078d550160ac1e11c576f5ca1c125c1537f20fd5cdd58b5aa624"
+    },
+    {
+      "path": "sdk/ontology/actions/runMeshFlowSimulation.ts",
+      "sha256": "aa6512ab6925a39d58706e4d598058bfce6da3256b0e5181d568426cce7a3754"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSiteFlow.ts",
+      "sha256": "cac9333673ea8c3b4daab6da05b411ee64149640c2a5c845fe54162e31847f05"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1759e35e6d881196fee5cff083d41753217896a10ac0812c438630de41e2efff"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a951eb033f5c5d240fe7736c1d6e3e6099ce50158fee31a7f4db0b85114d2563"
+    },
+    {
+      "path": "sdk/ontology/objects/ContingencyReport.ts",
+      "sha256": "c6416af3a302bf8305e72e0238d1589c8deb81f9db378041af0fc9d62f72f0de"
+    },
+    {
+      "path": "sdk/ontology/objects/EnergyEmission.ts",
+      "sha256": "09f3a66f86302fb6535d8fe9863a3b00d5b6b90ad6a24fdf0492094e1152a4c6"
+    },
+    {
+      "path": "sdk/ontology/objects/FlowSimulation.ts",
+      "sha256": "31ab2aa591c4045b1c6e1d021ba2b1a205dbf9354cd6356dada9fd63a32907ae"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshLink.ts",
+      "sha256": "20d7dc2b600a851b0a93abd0108b83bbf1fe05ae9f6d88a8b40f94d19116c843"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshSite.ts",
+      "sha256": "ad89ddb9ea24a96699cf40b8e8c071629e5577ab42ff8a2f36d2eb34468dc80e"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPublication.ts",
+      "sha256": "4b6905a7e60fcd094736aa1ae93ede8a9b3579e04c5773b2fedf3e44e15f7bd2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
