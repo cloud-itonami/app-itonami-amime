@@ -17,24 +17,33 @@ import type {
 
 export namespace EnergyEmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'emissionId'
-    | 'emissionPath'
-    | 'emittedTimestamp'
+    | 'emittedAt'
+    | 'emittedMw'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCommitted'
-    | 'linkCount'
-    | 'siteCount'
+    | 'isMirrored'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'siteId'
+    | 'sourceSiteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emission: MeshSite.ObjectSet;
+    readonly emissions: $SingleLinkAccessor<MeshSite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +65,15 @@ export namespace EnergyEmission {
     /**
      *   property status: active
      *
-     *   display name: 'EmissionPath'
+     *   display name: 'EmittedAt'
      */
-    readonly emissionPath: $PropType['string'] | undefined;
+    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EmittedTimestamp'
+     *   display name: 'EmittedMw'
      */
-    readonly emittedTimestamp: $PropType['timestamp'] | undefined;
+    readonly emittedMw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace EnergyEmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsCommitted'
+     *   display name: 'IsMirrored'
      */
-    readonly isCommitted: $PropType['boolean'] | undefined;
+    readonly isMirrored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SiteId'
+     */
+    readonly siteId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceSiteId'
+     */
+    readonly sourceSiteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface EnergyEmission extends $ObjectTypeDefinition {
     strictProps: EnergyEmission.StrictProps;
     requiredProps: 'emissionId';
     apiName: 'EnergyEmission';
-    description: 'A committed emission record that exports mesh flow data to the kaname 要 energy domain mirror (out/energy-sos.kotoba.edn).';
+    description: 'An energy emission record emitted to the kaname 要 energy domain mirror for cross-domain aggregation.';
     displayName: 'Energy Emission';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface EnergyEmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emission: $ObjectMetadata.Link<MeshSite, true>;
+      emissions: $ObjectMetadata.Link<MeshSite, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'emissionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +206,15 @@ export interface EnergyEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmissionPath'
+       *   display name: 'EmittedAt'
        */
-      emissionPath: $PropertyDef<'string', 'nullable', 'single'>;
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EmittedTimestamp'
+       *   display name: 'EmittedMw'
        */
-      emittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      emittedMw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface EnergyEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCommitted'
+       *   display name: 'IsMirrored'
        */
-      isCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMirrored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkCount'
+       *   display name: 'OntologyVerificationState'
        */
-      linkCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SiteId'
+       */
+      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceSiteId'
+       */
+      sourceSiteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

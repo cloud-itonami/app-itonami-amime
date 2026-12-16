@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MeshLink } from './MeshLink.js';
-import type { FlowSimulation } from './FlowSimulation.js';
 import type { EnergyEmission } from './EnergyEmission.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +20,39 @@ import type {
 
 export namespace MeshSite {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacityMw'
     | 'createdAt'
     | 'currentFlowMw'
     | 'egressPermitted'
-    | 'emissionId'
     | 'executionMode'
     | 'governanceStatus'
     | 'importDependenceRatio'
     | 'isActive'
-    | 'lastFlowUpdate'
+    | 'lastUpdated'
     | 'linkId'
-    | 'simulationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'siteId'
     | 'siteName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emittedSites: $SingleLinkAccessor<EnergyEmission>;
-    readonly simulatedSites: $SingleLinkAccessor<FlowSimulation>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly site: MeshLink.ObjectSet;
-    readonly targetSites: $SingleLinkAccessor<MeshLink>;
+    readonly siteViaSiteEmitsEnergy: EnergyEmission.ObjectSet;
+    readonly sourceSites: $SingleLinkAccessor<MeshLink>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +80,6 @@ export namespace MeshSite {
     /**
      *   property status: active
      *
-     *   display name: 'EmissionId'
-     */
-    readonly emissionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -101,9 +104,9 @@ export namespace MeshSite {
     /**
      *   property status: active
      *
-     *   display name: 'LastFlowUpdate'
+     *   display name: 'LastUpdated'
      */
-    readonly lastFlowUpdate: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +116,15 @@ export namespace MeshSite {
     /**
      *   property status: active
      *
-     *   display name: 'SimulationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly simulationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -170,7 +179,7 @@ export interface MeshSite extends $ObjectTypeDefinition {
     strictProps: MeshSite.StrictProps;
     requiredProps: 'siteId';
     apiName: 'MeshSite';
-    description: 'A physical energy generation or consumption site connected to the amime mesh network. Sites are capacity-bounded nodes that import or export energy over mesh links.';
+    description: 'A physical energy site within the amime mesh network, representing a node in the multi-site flow topology.';
     displayName: 'Mesh Site';
     icon: {
       type: 'blueprint';
@@ -179,21 +188,28 @@ export interface MeshSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emittedSites: $ObjectMetadata.Link<EnergyEmission, false>;
-      simulatedSites: $ObjectMetadata.Link<FlowSimulation, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       site: $ObjectMetadata.Link<MeshLink, true>;
-      targetSites: $ObjectMetadata.Link<MeshLink, false>;
+      siteViaSiteEmitsEnergy: $ObjectMetadata.Link<EnergyEmission, true>;
+      sourceSites: $ObjectMetadata.Link<MeshLink, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'siteId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,12 +237,6 @@ export interface MeshSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmissionId'
-       */
-      emissionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -251,9 +261,9 @@ export interface MeshSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastFlowUpdate'
+       *   display name: 'LastUpdated'
        */
-      lastFlowUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,9 +273,15 @@ export interface MeshSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SimulationId'
+       *   display name: 'OntologyVerificationState'
        */
-      simulationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

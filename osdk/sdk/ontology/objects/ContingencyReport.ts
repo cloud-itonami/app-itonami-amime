@@ -17,24 +17,41 @@ import type {
 
 export namespace ContingencyReport {
   export type PropertyKeys =
+    | 'affectedSites'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'criticalLinkCount'
+    | 'criticalChokepoints'
     | 'egressPermitted'
     | 'executionMode'
-    | 'generatedTimestamp'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'mostVulnerableSiteId'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'reportId'
     | 'reportTitle'
+    | 'repositoryAnchorId'
     | 'resilienceScore'
+    | 'simulationId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly report: FlowSimulation.ObjectSet;
+    readonly generatedReports: $SingleLinkAccessor<FlowSimulation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AffectedSites'
+     */
+    readonly affectedSites: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +61,9 @@ export namespace ContingencyReport {
     /**
      *   property status: active
      *
-     *   display name: 'CriticalLinkCount'
+     *   display name: 'CriticalChokepoints'
      */
-    readonly criticalLinkCount: $PropType['integer'] | undefined;
+    readonly criticalChokepoints: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +79,9 @@ export namespace ContingencyReport {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedTimestamp'
+     *   display name: 'GeneratedAt'
      */
-    readonly generatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly generatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +91,15 @@ export namespace ContingencyReport {
     /**
      *   property status: active
      *
-     *   display name: 'MostVulnerableSiteId'
+     *   display name: 'IsPublished'
      */
-    readonly mostVulnerableSiteId: $PropType['string'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +115,21 @@ export namespace ContingencyReport {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ResilienceScore'
      */
     readonly resilienceScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationId'
+     */
+    readonly simulationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +172,7 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
     strictProps: ContingencyReport.StrictProps;
     requiredProps: 'reportId';
     apiName: 'ContingencyReport';
-    description: 'An N-1 contingency analysis report identifying critical chokepoints and resilience gaps in the mesh network.';
+    description: 'An N-1 contingency analysis report identifying critical chokepoints and resilience metrics.';
     displayName: 'Contingency Report';
     icon: {
       type: 'blueprint';
@@ -146,18 +181,30 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      report: $ObjectMetadata.Link<FlowSimulation, true>;
+      generatedReports: $ObjectMetadata.Link<FlowSimulation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'reportId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AffectedSites'
+       */
+      affectedSites: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +214,9 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CriticalLinkCount'
+       *   display name: 'CriticalChokepoints'
        */
-      criticalLinkCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      criticalChokepoints: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +232,9 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedTimestamp'
+       *   display name: 'GeneratedAt'
        */
-      generatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +244,15 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MostVulnerableSiteId'
+       *   display name: 'IsPublished'
        */
-      mostVulnerableSiteId: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +268,21 @@ export interface ContingencyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ResilienceScore'
        */
       resilienceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationId'
+       */
+      simulationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

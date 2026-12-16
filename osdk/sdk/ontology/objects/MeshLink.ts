@@ -17,6 +17,7 @@ import type {
 
 export namespace MeshLink {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacityMw'
     | 'createdAt'
     | 'currentFlowMw'
@@ -24,20 +25,28 @@ export namespace MeshLink {
     | 'executionMode'
     | 'governanceStatus'
     | 'isChokepoint'
-    | 'lastFlowUpdate'
     | 'linkId'
-    | 'linkName'
     | 'lossRatePercent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'siteId'
+    | 'sourceSiteId'
+    | 'targetSiteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly connectedLinks: $SingleLinkAccessor<MeshSite>;
-    readonly sourceSite: MeshSite.ObjectSet;
+    readonly targetSite: MeshSite.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +92,9 @@ export namespace MeshLink {
     /**
      *   property status: active
      *
-     *   display name: 'LastFlowUpdate'
-     */
-    readonly lastFlowUpdate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LinkId'
      */
     readonly linkId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'LinkName'
-     */
-    readonly linkName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +104,33 @@ export namespace MeshLink {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SiteId'
      */
     readonly siteId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceSiteId'
+     */
+    readonly sourceSiteId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSiteId'
+     */
+    readonly targetSiteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +173,7 @@ export interface MeshLink extends $ObjectTypeDefinition {
     strictProps: MeshLink.StrictProps;
     requiredProps: 'linkId';
     apiName: 'MeshLink';
-    description: 'A directed, capacity-bounded, lossy transmission link between two mesh sites. Links carry energy flow subject to physical transmission loss.';
+    description: 'A capacity-bounded, lossy energy transport link connecting two mesh sites.';
     displayName: 'Mesh Link';
     icon: {
       type: 'blueprint';
@@ -161,19 +182,25 @@ export interface MeshLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       connectedLinks: $ObjectMetadata.Link<MeshSite, false>;
-      sourceSite: $ObjectMetadata.Link<MeshSite, true>;
+      targetSite: $ObjectMetadata.Link<MeshSite, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'linkId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +246,9 @@ export interface MeshLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastFlowUpdate'
-       */
-      lastFlowUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LinkId'
        */
       linkId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LinkName'
-       */
-      linkName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,9 +258,33 @@ export interface MeshLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SiteId'
        */
       siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceSiteId'
+       */
+      sourceSiteId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSiteId'
+       */
+      targetSiteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

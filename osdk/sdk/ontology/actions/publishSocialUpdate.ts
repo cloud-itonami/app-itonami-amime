@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialUpdate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,16 +41,16 @@ export namespace publishSocialUpdate {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    platform: {
-      displayName: 'Platform';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     publicationId: {
@@ -53,17 +59,41 @@ export namespace publishSocialUpdate {
       nullable: false;
       type: 'string';
     };
-    publicationText: {
-      displayName: 'PublicationText';
+    publicationTitle: {
+      displayName: 'PublicationTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publishedTimestamp: {
-      displayName: 'PublishedTimestamp';
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    relatedSimulationId: {
+      displayName: 'RelatedSimulationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simulationId: {
+      displayName: 'SimulationId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    summaryText: {
+      displayName: 'SummaryText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +110,11 @@ export namespace publishSocialUpdate {
   };
 
   /**
-   * Generate and publish a social media update summarizing current mesh flow status and resilience metrics.
+   * Publishes a social update derived from mesh flow analysis results for stakeholder communication.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +123,23 @@ export namespace publishSocialUpdate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly platform: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publicationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationText: ActionParam.PrimitiveType<'string'>;
+    readonly publicationTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly relatedSimulationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly simulationId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly summaryText: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace publishSocialUpdate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate and publish a social media update summarizing current mesh flow status and resilience metrics.
+     * Publishes a social update derived from mesh flow analysis results for stakeholder communication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialUpdate.Params,
@@ -124,28 +164,33 @@ export namespace publishSocialUpdate {
 }
 
 /**
- * Generate and publish a social media update summarizing current mesh flow status and resilience metrics.
+ * Publishes a social update derived from mesh flow analysis results for stakeholder communication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"string">} platform
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} publicationId
- * @param {ActionParam.PrimitiveType<"string">} publicationText
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} publicationTitle
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} relatedSimulationId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [simulationId]
+ * @param {ActionParam.PrimitiveType<"string">} summaryText
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialUpdate extends ActionDefinition<publishSocialUpdate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialUpdate';
-    description: 'Generate and publish a social media update summarizing current mesh flow status and resilience metrics.';
+    description: 'Publishes a social update derived from mesh flow analysis results for stakeholder communication.';
     displayName: 'Publish Social Update';
     modifiedEntities: {
       SocialPublication: {

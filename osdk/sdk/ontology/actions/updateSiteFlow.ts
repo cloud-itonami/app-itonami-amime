@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateSiteFlow {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capacityMw: {
       displayName: 'CapacityMw';
       multiplicity: false;
@@ -34,12 +40,6 @@ export namespace updateSiteFlow {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emissionId: {
-      displayName: 'EmissionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,8 +65,8 @@ export namespace updateSiteFlow {
       nullable: true;
       type: 'boolean';
     };
-    lastFlowUpdate: {
-      displayName: 'LastFlowUpdate';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -77,8 +77,14 @@ export namespace updateSiteFlow {
       nullable: true;
       type: 'string';
     };
-    simulationId: {
-      displayName: 'SimulationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -110,9 +116,11 @@ export namespace updateSiteFlow {
   };
 
   /**
-   * Update the current energy flow measurement and import-dependence ratio for a mesh site.
+   * Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly capacityMw: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -120,8 +128,6 @@ export namespace updateSiteFlow {
     readonly currentFlowMw: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emissionId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -131,11 +137,13 @@ export namespace updateSiteFlow {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastFlowUpdate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly linkId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly simulationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly siteId: ActionParam.PrimitiveType<'string'>;
 
@@ -149,7 +157,7 @@ export namespace updateSiteFlow {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the current energy flow measurement and import-dependence ratio for a mesh site.
+     * Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateSiteFlow.Params,
@@ -164,24 +172,25 @@ export namespace updateSiteFlow {
 }
 
 /**
- * Update the current energy flow measurement and import-dependence ratio for a mesh site.
+ * Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} capacityMw
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} currentFlowMw
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [emissionId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} [importDependenceRatio]
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastFlowUpdate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
  * @param {ActionParam.PrimitiveType<"string">} [linkId]
- * @param {ActionParam.PrimitiveType<"string">} [simulationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} siteId
  * @param {ActionParam.PrimitiveType<"string">} siteName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -190,7 +199,7 @@ export namespace updateSiteFlow {
 export interface updateSiteFlow extends ActionDefinition<updateSiteFlow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateSiteFlow';
-    description: 'Update the current energy flow measurement and import-dependence ratio for a mesh site.';
+    description: 'Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.';
     displayName: 'Update Site Flow';
     modifiedEntities: {
       MeshSite: {

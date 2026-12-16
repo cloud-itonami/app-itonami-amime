@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runMeshFlowSimulation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +47,38 @@ export namespace runMeshFlowSimulation {
       nullable: false;
       type: 'string';
     };
-    isN1Compliant: {
-      displayName: 'IsN1Compliant';
+    isN1Contingency: {
+      displayName: 'IsN1Contingency';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    reportId: {
-      displayName: 'ReportId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runTimestamp: {
-      displayName: 'RunTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simulatedAt: {
+      displayName: 'SimulatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    scenarioName: {
-      displayName: 'ScenarioName';
+    simulationId: {
+      displayName: 'SimulationId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    simulationId: {
-      displayName: 'SimulationId';
+    simulationName: {
+      displayName: 'SimulationName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,9 +110,11 @@ export namespace runMeshFlowSimulation {
   };
 
   /**
-   * Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.
+   * Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly curtailmentMw?: ActionParam.PrimitiveType<'double'> | null;
@@ -111,15 +125,17 @@ export namespace runMeshFlowSimulation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isN1Compliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isN1Contingency?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reportId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scenarioName: ActionParam.PrimitiveType<'string'>;
+    readonly simulatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly simulationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly simulationName: ActionParam.PrimitiveType<'string'>;
 
     readonly totalFlowMw: ActionParam.PrimitiveType<'double'>;
 
@@ -133,7 +149,7 @@ export namespace runMeshFlowSimulation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.
+     * Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runMeshFlowSimulation.Params,
@@ -148,22 +164,24 @@ export namespace runMeshFlowSimulation {
 }
 
 /**
- * Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.
+ * Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} [curtailmentMw]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isN1Compliant]
- * @param {ActionParam.PrimitiveType<"string">} [reportId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [runTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} scenarioName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isN1Contingency]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [simulatedAt]
  * @param {ActionParam.PrimitiveType<"string">} simulationId
+ * @param {ActionParam.PrimitiveType<"string">} simulationName
  * @param {ActionParam.PrimitiveType<"double">} totalFlowMw
  * @param {ActionParam.PrimitiveType<"double">} totalLossMw
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -172,7 +190,7 @@ export namespace runMeshFlowSimulation {
 export interface runMeshFlowSimulation extends ActionDefinition<runMeshFlowSimulation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runMeshFlowSimulation';
-    description: 'Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.';
+    description: 'Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.';
     displayName: 'Run Mesh Flow Simulation';
     modifiedEntities: {
       FlowSimulation: {
