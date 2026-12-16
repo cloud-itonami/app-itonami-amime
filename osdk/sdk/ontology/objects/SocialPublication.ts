@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { FlowSimulation } from './FlowSimulation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,21 +17,34 @@ import type {
 
 export namespace SocialPublication {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'platform'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'publicationId'
-    | 'publicationText'
-    | 'publishedTimestamp'
+    | 'publicationTitle'
+    | 'publishedAt'
+    | 'relatedSimulationId'
+    | 'repositoryAnchorId'
+    | 'simulationId'
+    | 'summaryText'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly publications: $SingleLinkAccessor<FlowSimulation>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +72,15 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsApproved'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Platform'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platform: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +90,39 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationText'
+     *   display name: 'PublicationTitle'
      */
-    readonly publicationText: $PropType['string'] | undefined;
+    readonly publicationTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedTimestamp'
+     *   display name: 'PublishedAt'
      */
-    readonly publishedTimestamp: $PropType['timestamp'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelatedSimulationId'
+     */
+    readonly relatedSimulationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationId'
+     */
+    readonly simulationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SummaryText'
+     */
+    readonly summaryText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,7 +165,7 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     strictProps: SocialPublication.StrictProps;
     requiredProps: 'publicationId';
     apiName: 'SocialPublication';
-    description: 'A social media publication record generated from mesh flow analysis, used for public communication of energy network status.';
+    description: 'A social update publication derived from mesh flow analysis, used for stakeholder communication.';
     displayName: 'Social Publication';
     icon: {
       type: 'blueprint';
@@ -136,16 +174,24 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      publications: $ObjectMetadata.Link<FlowSimulation, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'publicationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +219,15 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsApproved'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Platform'
+       *   display name: 'OntologyVerificationState'
        */
-      platform: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +237,39 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationText'
+       *   display name: 'PublicationTitle'
        */
-      publicationText: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedTimestamp'
+       *   display name: 'PublishedAt'
        */
-      publishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelatedSimulationId'
+       */
+      relatedSimulationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationId'
+       */
+      simulationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SummaryText'
+       */
+      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

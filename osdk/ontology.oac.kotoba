@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-amime")
   (:iri-base "https://itonami.cloud/ns/amime-mesh-flow-network#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :amime-mesh-flow-network/MeshSite
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/siteId)
-    (:required [:amime-mesh-flow-network/siteId :amime-mesh-flow-network/siteName :amime-mesh-flow-network/capacityMw :amime-mesh-flow-network/currentFlowMw :amime-mesh-flow-network/importDependenceRatio :amime-mesh-flow-network/isActive :amime-mesh-flow-network/lastFlowUpdate :amime-mesh-flow-network/linkId :amime-mesh-flow-network/simulationId :amime-mesh-flow-network/emissionId])
-    (:invariant "capacityMw >= 0 AND importDependenceRatio >= 0 AND importDependenceRatio <= 1 AND currentFlowMw <= capacityMw")
-    (:meaning "Physical energy site node in the mesh network"))
+    (:required [:amime-mesh-flow-network/siteId :amime-mesh-flow-network/siteName :amime-mesh-flow-network/capacityMw :amime-mesh-flow-network/currentFlowMw :amime-mesh-flow-network/importDependenceRatio :amime-mesh-flow-network/isActive :amime-mesh-flow-network/lastUpdated :amime-mesh-flow-network/linkId])
+    (:invariant "Every MeshSite must be reachable from at least one other MeshSite via MeshLink edges; no isolated nodes permitted.")
+    (:meaning "governs the structural integrity and connectivity constraints of the multi-site energy mesh network"))
 
   (class :amime-mesh-flow-network/MeshLink
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/linkId)
-    (:required [:amime-mesh-flow-network/linkId :amime-mesh-flow-network/linkName :amime-mesh-flow-network/capacityMw :amime-mesh-flow-network/lossRatePercent :amime-mesh-flow-network/currentFlowMw :amime-mesh-flow-network/isChokepoint :amime-mesh-flow-network/lastFlowUpdate :amime-mesh-flow-network/siteId])
-    (:invariant "capacityMw >= 0 AND lossRatePercent >= 0 AND lossRatePercent <= 100 AND currentFlowMw <= capacityMw")
-    (:meaning "Capacity-bounded, lossy transmission link between sites"))
+    (:required [:amime-mesh-flow-network/linkId :amime-mesh-flow-network/sourceSiteId :amime-mesh-flow-network/targetSiteId :amime-mesh-flow-network/capacityMw :amime-mesh-flow-network/lossRatePercent :amime-mesh-flow-network/currentFlowMw :amime-mesh-flow-network/isChokepoint :amime-mesh-flow-network/siteId])
+    (:invariant "Total inflow at any MeshSite equals total outflow plus storage change plus transmission loss; no energy is created or destroyed within the n")
+    (:meaning "enforces energy conservation laws across the mesh network during simulation"))
 
   (class :amime-mesh-flow-network/FlowSimulation
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/simulationId)
-    (:required [:amime-mesh-flow-network/simulationId :amime-mesh-flow-network/scenarioName :amime-mesh-flow-network/totalFlowMw :amime-mesh-flow-network/totalLossMw :amime-mesh-flow-network/curtailmentMw :amime-mesh-flow-network/isN1Compliant :amime-mesh-flow-network/runTimestamp :amime-mesh-flow-network/reportId])
-    (:invariant "totalFlowMw >= 0 AND totalLossMw >= 0 AND curtailmentMw >= 0 AND totalLossMw + curtailmentMw <= totalFlowMw")
-    (:meaning "Simulation run modelling mesh energy flow under a scenario"))
+    (:required [:amime-mesh-flow-network/simulationId :amime-mesh-flow-network/simulationName :amime-mesh-flow-network/totalFlowMw :amime-mesh-flow-network/totalLossMw :amime-mesh-flow-network/curtailmentMw :amime-mesh-flow-network/isN1Contingency :amime-mesh-flow-network/simulatedAt])
+    (:invariant "For every MeshLink marked as chokepoint, removal of that link must not cause any MeshSite to lose more than its import-dependence threshold.")
+    (:meaning "models the N-1 contingency criterion ensuring single-link failure does not cascade"))
 
   (class :amime-mesh-flow-network/ContingencyReport
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/reportId)
-    (:required [:amime-mesh-flow-network/reportId :amime-mesh-flow-network/reportTitle :amime-mesh-flow-network/criticalLinkCount :amime-mesh-flow-network/resilienceScore :amime-mesh-flow-network/mostVulnerableSiteId :amime-mesh-flow-network/generatedTimestamp])
-    (:invariant "criticalLinkCount >= 0 AND resilienceScore >= 0 AND resilienceScore <= 1")
-    (:meaning "N-1 contingency analysis output identifying chokepoints"))
+    (:required [:amime-mesh-flow-network/reportId :amime-mesh-flow-network/reportTitle :amime-mesh-flow-network/criticalChokepoints :amime-mesh-flow-network/resilienceScore :amime-mesh-flow-network/affectedSites :amime-mesh-flow-network/generatedAt :amime-mesh-flow-network/isPublished :amime-mesh-flow-network/simulationId])
+    (:invariant "Current flow through any MeshLink or MeshSite must not exceed its declared capacityMw value.")
+    (:meaning "enforces physical capacity limits on all mesh links and sites"))
 
   (class :amime-mesh-flow-network/EnergyEmission
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/emissionId)
-    (:required [:amime-mesh-flow-network/emissionId :amime-mesh-flow-network/emissionPath :amime-mesh-flow-network/siteCount :amime-mesh-flow-network/linkCount :amime-mesh-flow-network/isCommitted :amime-mesh-flow-network/emittedTimestamp])
-    (:invariant "siteCount >= 0 AND linkCount >= 0 AND isCommitted implies emittedTimestamp is not null")
-    (:meaning "Committed emission record for kaname 要 energy domain mirror"))
+    (:required [:amime-mesh-flow-network/emissionId :amime-mesh-flow-network/sourceSiteId :amime-mesh-flow-network/emittedMw :amime-mesh-flow-network/emittedAt :amime-mesh-flow-network/isMirrored :amime-mesh-flow-network/siteId])
+    (:invariant "No action may directly actuate physical infrastructure; all outputs are advisory and require hikari actuation under Council gate.")
+    (:meaning "ensures amime operates as a simulation-only layer with no dispatch authority"))
 
   (class :amime-mesh-flow-network/SocialPublication
     (:extends [:kotoba/Resource])
-    (:implements [:amime-mesh-flow-network/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :amime-mesh-flow-network/publicationId)
-    (:required [:amime-mesh-flow-network/publicationId :amime-mesh-flow-network/publicationText :amime-mesh-flow-network/platform :amime-mesh-flow-network/isPublished :amime-mesh-flow-network/publishedTimestamp])
-    (:invariant "isPublished implies publishedTimestamp is not null AND publicationText is not empty")
-    (:meaning "Social media publication derived from mesh analysis"))
+    (:required [:amime-mesh-flow-network/publicationId :amime-mesh-flow-network/publicationTitle :amime-mesh-flow-network/summaryText :amime-mesh-flow-network/relatedSimulationId :amime-mesh-flow-network/publishedAt :amime-mesh-flow-network/isApproved :amime-mesh-flow-network/simulationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A social update publication derived from mesh flow analysis, used for stakeholder communication."))
 
   (relation :amime-mesh-flow-network/siteHasLink
     (:from :amime-mesh-flow-network/MeshSite)
     (:to :amime-mesh-flow-network/MeshLink)
     (:foreign-key :amime-mesh-flow-network/siteId))
 
-  (relation :amime-mesh-flow-network/linkConnectsSites
+  (relation :amime-mesh-flow-network/linkConnectsSite
     (:from :amime-mesh-flow-network/MeshLink)
     (:to :amime-mesh-flow-network/MeshSite)
     (:foreign-key :amime-mesh-flow-network/linkId))
 
-  (relation :amime-mesh-flow-network/simulationCoversMesh
+  (relation :amime-mesh-flow-network/simulationProducesReport
     (:from :amime-mesh-flow-network/FlowSimulation)
-    (:to :amime-mesh-flow-network/MeshSite)
+    (:to :amime-mesh-flow-network/ContingencyReport)
     (:foreign-key :amime-mesh-flow-network/simulationId))
 
-  (relation :amime-mesh-flow-network/reportAnalyzesSimulation
-    (:from :amime-mesh-flow-network/ContingencyReport)
-    (:to :amime-mesh-flow-network/FlowSimulation)
-    (:foreign-key :amime-mesh-flow-network/reportId))
+  (relation :amime-mesh-flow-network/siteEmitsEnergy
+    (:from :amime-mesh-flow-network/MeshSite)
+    (:to :amime-mesh-flow-network/EnergyEmission)
+    (:foreign-key :amime-mesh-flow-network/siteId))
 
-  (relation :amime-mesh-flow-network/emissionExportsMesh
-    (:from :amime-mesh-flow-network/EnergyEmission)
-    (:to :amime-mesh-flow-network/MeshSite)
-    (:foreign-key :amime-mesh-flow-network/emissionId))
+  (relation :amime-mesh-flow-network/simulationInformsPublication
+    (:from :amime-mesh-flow-network/FlowSimulation)
+    (:to :amime-mesh-flow-network/SocialPublication)
+    (:foreign-key :amime-mesh-flow-network/simulationId))
 
-  (action :amime-mesh-flow-network/run-mesh-flow-simulation
-    (:target :amime-mesh-flow-network/FlowSimulation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario."))
+  (cross-relation :amime-mesh-flow-network/amimeMeshFlowNetworkToRepositoryAnchor
+    (:from :amime-mesh-flow-network/MeshSite)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :amime-mesh-flow-network/repositoryAnchorId))
 
-  (action :amime-mesh-flow-network/generate-contingency-report
-    (:target :amime-mesh-flow-network/ContingencyReport)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Produce an N-1 contingency analysis report identifying critical chokepoints and resilience gaps across the mesh network."))
-
-  (action :amime-mesh-flow-network/emit-energy-sos-mirror
-    (:target :amime-mesh-flow-network/EnergyEmission)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Regenerate the committed kaname 要 energy domain mirror (out/energy-sos.kotoba.edn) from current mesh state."))
-
-  (action :amime-mesh-flow-network/publish-social-update
-    (:target :amime-mesh-flow-network/SocialPublication)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generate and publish a social media update summarizing current mesh flow status and resilience metrics."))
+  (cross-relation :amime-mesh-flow-network/amimeMeshFlowNetworkToCanonicalParent
+    (:from :amime-mesh-flow-network/MeshSite)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :amime-mesh-flow-network/canonicalTargetId))
 
   (action :amime-mesh-flow-network/update-site-flow
     (:target :amime-mesh-flow-network/MeshSite)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update the current energy flow measurement and import-dependence ratio for a mesh site."))
+    (:meaning "Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements."))
+
+  (action :amime-mesh-flow-network/run-mesh-flow-simulation
+    (:target :amime-mesh-flow-network/FlowSimulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions."))
+
+  (action :amime-mesh-flow-network/generate-contingency-report
+    (:target :amime-mesh-flow-network/ContingencyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates an N-1 contingency report identifying critical chokepoints and computing resilience metrics for the mesh network."))
+
+  (action :amime-mesh-flow-network/emit-energy-sos-mirror
+    (:target :amime-mesh-flow-network/EnergyEmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits an energy emission record to the kaname 要 energy domain mirror for cross-domain aggregation and validation."))
+
+  (action :amime-mesh-flow-network/publish-social-update
+    (:target :amime-mesh-flow-network/SocialPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a social update derived from mesh flow analysis results for stakeholder communication."))
 
 )

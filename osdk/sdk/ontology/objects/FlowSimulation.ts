@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeshSite } from './MeshSite.js';
 import type { ContingencyReport } from './ContingencyReport.js';
+import type { SocialPublication } from './SocialPublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +18,35 @@ import type {
 
 export namespace FlowSimulation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'curtailmentMw'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isN1Compliant'
-    | 'reportId'
-    | 'runTimestamp'
-    | 'scenarioName'
+    | 'isN1Contingency'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'simulatedAt'
     | 'simulationId'
+    | 'simulationName'
     | 'totalFlowMw'
     | 'totalLossMw'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analyzedSimulations: $SingleLinkAccessor<ContingencyReport>;
-    readonly simulation: MeshSite.ObjectSet;
+    readonly simulation: ContingencyReport.ObjectSet;
+    readonly simulationViaSimulationInformsPublication: SocialPublication.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +80,39 @@ export namespace FlowSimulation {
     /**
      *   property status: active
      *
-     *   display name: 'IsN1Compliant'
+     *   display name: 'IsN1Contingency'
      */
-    readonly isN1Compliant: $PropType['boolean'] | undefined;
+    readonly isN1Contingency: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioName'
+     *   display name: 'SimulatedAt'
      */
-    readonly scenarioName: $PropType['string'] | undefined;
+    readonly simulatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SimulationId'
      */
     readonly simulationId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationName'
+     */
+    readonly simulationName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +167,7 @@ export interface FlowSimulation extends $ObjectTypeDefinition {
     strictProps: FlowSimulation.StrictProps;
     requiredProps: 'simulationId';
     apiName: 'FlowSimulation';
-    description: 'A simulation run that models energy flow across the mesh network under a given scenario. Sim-only; never dispatches to hikari.';
+    description: 'A simulation run modelling aggregate energy flow across the mesh network under specified conditions.';
     displayName: 'Flow Simulation';
     icon: {
       type: 'blueprint';
@@ -162,19 +176,25 @@ export interface FlowSimulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analyzedSimulations: $ObjectMetadata.Link<ContingencyReport, false>;
-      simulation: $ObjectMetadata.Link<MeshSite, true>;
+      simulation: $ObjectMetadata.Link<ContingencyReport, true>;
+      simulationViaSimulationInformsPublication: $ObjectMetadata.Link<SocialPublication, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'simulationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,33 +228,39 @@ export interface FlowSimulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsN1Compliant'
+       *   display name: 'IsN1Contingency'
        */
-      isN1Compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isN1Contingency: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioName'
+       *   display name: 'SimulatedAt'
        */
-      scenarioName: $PropertyDef<'string', 'nullable', 'single'>;
+      simulatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SimulationId'
        */
       simulationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationName'
+       */
+      simulationName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

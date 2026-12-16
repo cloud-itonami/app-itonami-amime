@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-amime under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMeshSite = defineObject({
   apiName: "MeshSite",
   displayName: "Mesh Site",
   pluralDisplayName: "Mesh Sites",
-  description: "A physical energy generation or consumption site connected to the amime mesh network. Sites are capacity-bounded nodes that import or export energy over mesh links.",
+  description: "A physical energy site within the amime mesh network, representing a node in the multi-site flow topology.",
   primaryKeyPropertyApiName: "siteId",
   titlePropertyApiName: "siteId",
   implementsInterfaces: interfaceMapping,
@@ -95,14 +139,15 @@ export const objMeshSite = defineObject({
     currentFlowMw: dbl(),
     importDependenceRatio: dbl(),
     isActive: bool(),
-    lastFlowUpdate: ts(),
+    lastUpdated: ts(),
     linkId: str(),
-    simulationId: str(),
-    emissionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -112,23 +157,26 @@ export const objMeshLink = defineObject({
   apiName: "MeshLink",
   displayName: "Mesh Link",
   pluralDisplayName: "Mesh Links",
-  description: "A directed, capacity-bounded, lossy transmission link between two mesh sites. Links carry energy flow subject to physical transmission loss.",
+  description: "A capacity-bounded, lossy energy transport link connecting two mesh sites.",
   primaryKeyPropertyApiName: "linkId",
   titlePropertyApiName: "linkId",
   implementsInterfaces: interfaceMapping,
   properties: {
     linkId: str(),
-    linkName: str(),
+    sourceSiteId: str(),
+    targetSiteId: str(),
     capacityMw: dbl(),
     lossRatePercent: dbl(),
     currentFlowMw: dbl(),
     isChokepoint: bool(),
-    lastFlowUpdate: ts(),
     siteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -138,23 +186,25 @@ export const objFlowSimulation = defineObject({
   apiName: "FlowSimulation",
   displayName: "Flow Simulation",
   pluralDisplayName: "Flow Simulations",
-  description: "A simulation run that models energy flow across the mesh network under a given scenario. Sim-only; never dispatches to hikari.",
+  description: "A simulation run modelling aggregate energy flow across the mesh network under specified conditions.",
   primaryKeyPropertyApiName: "simulationId",
   titlePropertyApiName: "simulationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     simulationId: str(),
-    scenarioName: str(),
+    simulationName: str(),
     totalFlowMw: dbl(),
     totalLossMw: dbl(),
     curtailmentMw: dbl(),
-    isN1Compliant: bool(),
-    runTimestamp: ts(),
-    reportId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isN1Contingency: bool(),
+    simulatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -164,21 +214,26 @@ export const objContingencyReport = defineObject({
   apiName: "ContingencyReport",
   displayName: "Contingency Report",
   pluralDisplayName: "Contingency Reports",
-  description: "An N-1 contingency analysis report identifying critical chokepoints and resilience gaps in the mesh network.",
+  description: "An N-1 contingency analysis report identifying critical chokepoints and resilience metrics.",
   primaryKeyPropertyApiName: "reportId",
   titlePropertyApiName: "reportId",
   implementsInterfaces: interfaceMapping,
   properties: {
     reportId: str(),
     reportTitle: str(),
-    criticalLinkCount: int(),
+    criticalChokepoints: int(),
     resilienceScore: dbl(),
-    mostVulnerableSiteId: str(),
-    generatedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    affectedSites: int(),
+    generatedAt: ts(),
+    isPublished: bool(),
+    simulationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -188,21 +243,24 @@ export const objEnergyEmission = defineObject({
   apiName: "EnergyEmission",
   displayName: "Energy Emission",
   pluralDisplayName: "Energy Emissions",
-  description: "A committed emission record that exports mesh flow data to the kaname 要 energy domain mirror (out/energy-sos.kotoba.edn).",
+  description: "An energy emission record emitted to the kaname 要 energy domain mirror for cross-domain aggregation.",
   primaryKeyPropertyApiName: "emissionId",
   titlePropertyApiName: "emissionId",
   implementsInterfaces: interfaceMapping,
   properties: {
     emissionId: str(),
-    emissionPath: str(),
-    siteCount: int(),
-    linkCount: int(),
-    isCommitted: bool(),
-    emittedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceSiteId: str(),
+    emittedMw: dbl(),
+    emittedAt: ts(),
+    isMirrored: bool(),
+    siteId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -212,20 +270,25 @@ export const objSocialPublication = defineObject({
   apiName: "SocialPublication",
   displayName: "Social Publication",
   pluralDisplayName: "Social Publications",
-  description: "A social media publication record generated from mesh flow analysis, used for public communication of energy network status.",
+  description: "A social update publication derived from mesh flow analysis, used for stakeholder communication.",
   primaryKeyPropertyApiName: "publicationId",
   titlePropertyApiName: "publicationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     publicationId: str(),
-    publicationText: str(),
-    platform: str(),
-    isPublished: bool(),
-    publishedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publicationTitle: str(),
+    summaryText: str(),
+    relatedSimulationId: str(),
+    publishedAt: ts(),
+    isApproved: bool(),
+    simulationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -254,31 +317,31 @@ export const linkSiteHasLink = defineLink({
   manyForeignKeyProperty: "siteId",
 });
 
-export const linkLinkConnectsSites = defineLink({
-  apiName: "linkConnectsSites",
+export const linkLinkConnectsSite = defineLink({
+  apiName: "linkConnectsSite",
   one: {
     object: objMeshLink,
     metadata: {
-      apiName: "sourceSite",
-      displayName: "sourceSite",
-      pluralDisplayName: "sourceSite",
+      apiName: "targetSite",
+      displayName: "targetSite",
+      pluralDisplayName: "targetSite",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMeshSite,
     metadata: {
-      apiName: "targetSites",
-      displayName: "targetSites",
-      pluralDisplayName: "targetSites",
+      apiName: "sourceSites",
+      displayName: "sourceSites",
+      pluralDisplayName: "sourceSites",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "linkId",
 });
 
-export const linkSimulationCoversMesh = defineLink({
-  apiName: "simulationCoversMesh",
+export const linkSimulationProducesReport = defineLink({
+  apiName: "simulationProducesReport",
   one: {
     object: objFlowSimulation,
     metadata: {
@@ -289,72 +352,137 @@ export const linkSimulationCoversMesh = defineLink({
     },
   },
   toMany: {
-    object: objMeshSite,
+    object: objContingencyReport,
     metadata: {
-      apiName: "simulatedSites",
-      displayName: "simulatedSites",
-      pluralDisplayName: "simulatedSites",
+      apiName: "generatedReports",
+      displayName: "generatedReports",
+      pluralDisplayName: "generatedReports",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "simulationId",
 });
 
-export const linkReportAnalyzesSimulation = defineLink({
-  apiName: "reportAnalyzesSimulation",
+export const linkSiteEmitsEnergy = defineLink({
+  apiName: "siteEmitsEnergy",
   one: {
-    object: objContingencyReport,
+    object: objMeshSite,
     metadata: {
-      apiName: "report",
-      displayName: "report",
-      pluralDisplayName: "report",
+      apiName: "siteViaSiteEmitsEnergy",
+      displayName: "siteViaSiteEmitsEnergy",
+      pluralDisplayName: "siteViaSiteEmitsEnergy",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFlowSimulation,
+    object: objEnergyEmission,
     metadata: {
-      apiName: "analyzedSimulations",
-      displayName: "analyzedSimulations",
-      pluralDisplayName: "analyzedSimulations",
+      apiName: "emissions",
+      displayName: "emissions",
+      pluralDisplayName: "emissions",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reportId",
+  manyForeignKeyProperty: "siteId",
 });
 
-export const linkEmissionExportsMesh = defineLink({
-  apiName: "emissionExportsMesh",
+export const linkSimulationInformsPublication = defineLink({
+  apiName: "simulationInformsPublication",
   one: {
-    object: objEnergyEmission,
+    object: objFlowSimulation,
     metadata: {
-      apiName: "emission",
-      displayName: "emission",
-      pluralDisplayName: "emission",
+      apiName: "simulationViaSimulationInformsPublication",
+      displayName: "simulationViaSimulationInformsPublication",
+      pluralDisplayName: "simulationViaSimulationInformsPublication",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSocialPublication,
+    metadata: {
+      apiName: "publications",
+      displayName: "publications",
+      pluralDisplayName: "publications",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "simulationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "amimeMeshFlowNetworkToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "amimeMeshFlowNetworkGovernedRecords",
+      displayName: "amimeMeshFlowNetworkGovernedRecords",
+      pluralDisplayName: "amimeMeshFlowNetworkGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMeshSite,
     metadata: {
-      apiName: "emittedSites",
-      displayName: "emittedSites",
-      pluralDisplayName: "emittedSites",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "emissionId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "amimeMeshFlowNetworkToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "amimeMeshFlowNetworkDomainItems",
+      displayName: "amimeMeshFlowNetworkDomainItems",
+      pluralDisplayName: "amimeMeshFlowNetworkDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMeshSite,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionUpdateSiteFlow = defineCreateObjectAction({
+  objectType: objMeshSite,
+  apiName: "update-site-flow",
+  displayName: "Update Site Flow",
+  description: "Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.",
+  status: "active",
+  parameterConfiguration: {
+    siteId: reqStr(),
+    siteName: reqStr(),
+    capacityMw: reqDbl(),
+    currentFlowMw: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionRunMeshFlowSimulation = defineCreateObjectAction({
   objectType: objFlowSimulation,
   apiName: "run-mesh-flow-simulation",
   displayName: "Run Mesh Flow Simulation",
-  description: "Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.",
+  description: "Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.",
   status: "active",
   parameterConfiguration: {
     simulationId: reqStr(),
-    scenarioName: reqStr(),
+    simulationName: reqStr(),
     totalFlowMw: reqDbl(),
     totalLossMw: reqDbl(),
     egressPermitted: reqBool(),
@@ -369,12 +497,12 @@ export const actionGenerateContingencyReport = defineCreateObjectAction({
   objectType: objContingencyReport,
   apiName: "generate-contingency-report",
   displayName: "Generate Contingency Report",
-  description: "Produce an N-1 contingency analysis report identifying critical chokepoints and resilience gaps across the mesh network.",
+  description: "Generates an N-1 contingency report identifying critical chokepoints and computing resilience metrics for the mesh network.",
   status: "active",
   parameterConfiguration: {
     reportId: reqStr(),
     reportTitle: reqStr(),
-    criticalLinkCount: reqInt(),
+    criticalChokepoints: reqInt(),
     resilienceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -388,13 +516,13 @@ export const actionEmitEnergySosMirror = defineCreateObjectAction({
   objectType: objEnergyEmission,
   apiName: "emit-energy-sos-mirror",
   displayName: "Emit Energy SOS Mirror",
-  description: "Regenerate the committed kaname 要 energy domain mirror (out/energy-sos.kotoba.edn) from current mesh state.",
+  description: "Emits an energy emission record to the kaname 要 energy domain mirror for cross-domain aggregation and validation.",
   status: "active",
   parameterConfiguration: {
     emissionId: reqStr(),
-    emissionPath: reqStr(),
-    siteCount: reqInt(),
-    linkCount: reqInt(),
+    sourceSiteId: reqStr(),
+    emittedMw: reqDbl(),
+    emittedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -407,32 +535,13 @@ export const actionPublishSocialUpdate = defineCreateObjectAction({
   objectType: objSocialPublication,
   apiName: "publish-social-update",
   displayName: "Publish Social Update",
-  description: "Generate and publish a social media update summarizing current mesh flow status and resilience metrics.",
+  description: "Publishes a social update derived from mesh flow analysis results for stakeholder communication.",
   status: "active",
   parameterConfiguration: {
     publicationId: reqStr(),
-    publicationText: reqStr(),
-    platform: reqStr(),
-    isPublished: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateSiteFlow = defineCreateObjectAction({
-  objectType: objMeshSite,
-  apiName: "update-site-flow",
-  displayName: "Update Site Flow",
-  description: "Update the current energy flow measurement and import-dependence ratio for a mesh site.",
-  status: "active",
-  parameterConfiguration: {
-    siteId: reqStr(),
-    siteName: reqStr(),
-    capacityMw: reqDbl(),
-    currentFlowMw: reqDbl(),
+    publicationTitle: reqStr(),
+    summaryText: reqStr(),
+    relatedSimulationId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

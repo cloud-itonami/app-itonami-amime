@@ -14,8 +14,10 @@ export {
   ContingencyReport,
   EnergyEmission,
   FlowSimulation,
+  RepositoryAnchor,
   MeshLink,
   MeshSite,
+  SekaiShushuDomain,
   SocialPublication,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-energy-sos-mirror": {
       "apiName": "emit-energy-sos-mirror",
-      "description": "Regenerate the committed kaname 要 energy domain mirror (out/energy-sos.kotoba.edn) from current mesh state.",
+      "description": "Emits an energy emission record to the kaname 要 energy domain mirror for cross-domain aggregation and validation.",
       "displayName": "Emit Energy SOS Mirror",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -38,22 +47,22 @@
           "required": true,
           "typeClasses": []
         },
-        "emissionPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmissionPath",
-          "required": true,
-          "typeClasses": []
-        },
-        "emittedTimestamp": {
+        "emittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EmittedTimestamp",
-          "required": false,
+          "displayName": "EmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "emittedMw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EmittedMw",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -118,30 +127,48 @@
             }
           }
         },
-        "isCommitted": {
+        "isMirrored": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCommitted",
+          "displayName": "IsMirrored",
           "required": false,
           "typeClasses": []
         },
-        "linkCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LinkCount",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "siteCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SiteCount",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "siteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SiteId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceSiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceSiteId",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "generate-contingency-report": {
       "apiName": "generate-contingency-report",
-      "description": "Produce an N-1 contingency analysis report identifying critical chokepoints and resilience gaps across the mesh network.",
+      "description": "Generates an N-1 contingency report identifying critical chokepoints and computing resilience metrics for the mesh network.",
       "displayName": "Generate Contingency Report",
       "operations": [
         {
@@ -178,173 +205,24 @@
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "criticalLinkCount": {
+        "affectedSites": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "CriticalLinkCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "generatedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedTimestamp",
+          "displayName": "AffectedSites",
           "required": false,
           "typeClasses": []
         },
-        "governanceStatus": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "mostVulnerableSiteId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MostVulnerableSiteId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "reportId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReportId",
-          "required": true,
-          "typeClasses": []
-        },
-        "reportTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReportTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "resilienceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ResilienceScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.generate-contingency-report",
-      "status": "ACTIVE"
-    },
-    "publish-social-update": {
-      "apiName": "publish-social-update",
-      "description": "Generate and publish a social media update summarizing current mesh flow status and resilience metrics.",
-      "displayName": "Publish Social Update",
-      "operations": [
-        {
-          "objectTypeApiName": "SocialPublication",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,6 +232,15 @@
           "required": true,
           "typeClasses": []
         },
+        "criticalChokepoints": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CriticalChokepoints",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -389,6 +276,15 @@
               }
             }
           }
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -431,16 +327,201 @@
           },
           "description": "",
           "displayName": "IsPublished",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "platform": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Platform",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportId",
           "required": true,
+          "typeClasses": []
+        },
+        "reportTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resilienceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ResilienceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "simulationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SimulationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-contingency-report",
+      "status": "ACTIVE"
+    },
+    "publish-social-update": {
+      "apiName": "publish-social-update",
+      "description": "Publishes a social update derived from mesh flow analysis results for stakeholder communication.",
+      "displayName": "Publish Social Update",
+      "operations": [
+        {
+          "objectTypeApiName": "SocialPublication",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "publicationId": {
@@ -452,22 +533,58 @@
           "required": true,
           "typeClasses": []
         },
-        "publicationText": {
+        "publicationTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationText",
+          "displayName": "PublicationTitle",
           "required": true,
           "typeClasses": []
         },
-        "publishedTimestamp": {
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedTimestamp",
+          "displayName": "PublishedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "relatedSimulationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedSimulationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SimulationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "summaryText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SummaryText",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +611,7 @@
     },
     "run-mesh-flow-simulation": {
       "apiName": "run-mesh-flow-simulation",
-      "description": "Execute a flow simulation across the mesh network, computing total flow, losses, curtailment, and N-1 compliance for the given scenario.",
+      "description": "Initiates a new flow simulation across the mesh network, modelling aggregate energy transport under specified conditions.",
       "displayName": "Run Mesh Flow Simulation",
       "operations": [
         {
@@ -503,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,40 +718,40 @@
             }
           }
         },
-        "isN1Compliant": {
+        "isN1Contingency": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsN1Compliant",
+          "displayName": "IsN1Contingency",
           "required": false,
           "typeClasses": []
         },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "runTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RunTimestamp",
+          "displayName": "SimulatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "scenarioName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScenarioName",
-          "required": true,
           "typeClasses": []
         },
         "simulationId": {
@@ -634,6 +760,15 @@
           },
           "description": "",
           "displayName": "SimulationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "simulationName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SimulationName",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +814,7 @@
     },
     "update-site-flow": {
       "apiName": "update-site-flow",
-      "description": "Update the current energy flow measurement and import-dependence ratio for a mesh site.",
+      "description": "Updates the current energy flow and import-dependence ratio for a mesh site based on latest flow measurements.",
       "displayName": "Update Site Flow",
       "operations": [
         {
@@ -688,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capacityMw": {
           "dataType": {
             "type": "double"
@@ -722,15 +866,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "emissionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmissionId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -813,12 +948,12 @@
           "required": false,
           "typeClasses": []
         },
-        "lastFlowUpdate": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastFlowUpdate",
+          "displayName": "LastUpdated",
           "required": false,
           "typeClasses": []
         },
@@ -831,12 +966,21 @@
           "required": false,
           "typeClasses": []
         },
-        "simulationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SimulationId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -883,117 +1027,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-amime under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContingencyReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,10 +1138,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "report",
-          "cardinality": "MANY",
-          "displayName": "report",
-          "linkTypeRid": "ri.ContingencyReport.report-analyzes-simulation.FlowSimulation",
+          "apiName": "generatedReports",
+          "cardinality": "ONE",
+          "displayName": "generatedReports",
+          "foreignKeyPropertyApiName": "simulationId",
+          "linkTypeRid": "ri.FlowSimulation.simulation-produces-report.ContingencyReport",
           "objectTypeApiName": "FlowSimulation",
           "status": "ACTIVE"
         }
@@ -1014,7 +1151,7 @@
         "aliases": [],
         "apiName": "ContingencyReport",
         "datasources": [],
-        "description": "An N-1 contingency analysis report identifying critical chokepoints and resilience gaps in the mesh network.",
+        "description": "An N-1 contingency analysis report identifying critical chokepoints and resilience metrics.",
         "displayName": "Contingency Report",
         "icon": {
           "color": "#2D72D2",
@@ -1024,6 +1161,30 @@
         "pluralDisplayName": "",
         "primaryKey": "reportId",
         "properties": {
+          "affectedSites": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AffectedSites",
+            "rid": "ri.ContingencyReport.affectedSites",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContingencyReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1036,12 +1197,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "criticalLinkCount": {
+          "criticalChokepoints": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "CriticalLinkCount",
-            "rid": "ri.ContingencyReport.criticalLinkCount",
+            "displayName": "CriticalChokepoints",
+            "rid": "ri.ContingencyReport.criticalChokepoints",
             "status": {
               "type": "active"
             },
@@ -1072,12 +1233,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedTimestamp": {
+          "generatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GeneratedTimestamp",
-            "rid": "ri.ContingencyReport.generatedTimestamp",
+            "displayName": "GeneratedAt",
+            "rid": "ri.ContingencyReport.generatedAt",
             "status": {
               "type": "active"
             },
@@ -1096,12 +1257,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mostVulnerableSiteId": {
+          "isPublished": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPublished",
+            "rid": "ri.ContingencyReport.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MostVulnerableSiteId",
-            "rid": "ri.ContingencyReport.mostVulnerableSiteId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContingencyReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1132,12 +1305,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContingencyReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "resilienceScore": {
             "dataType": {
               "type": "double"
             },
             "displayName": "ResilienceScore",
             "rid": "ri.ContingencyReport.resilienceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SimulationId",
+            "rid": "ri.ContingencyReport.simulationId",
             "status": {
               "type": "active"
             },
@@ -1178,7 +1375,7 @@
     "EnergyEmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1187,10 +1384,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "emission",
-          "cardinality": "MANY",
-          "displayName": "emission",
-          "linkTypeRid": "ri.EnergyEmission.emission-exports-mesh.MeshSite",
+          "apiName": "emissions",
+          "cardinality": "ONE",
+          "displayName": "emissions",
+          "foreignKeyPropertyApiName": "siteId",
+          "linkTypeRid": "ri.MeshSite.site-emits-energy.EnergyEmission",
           "objectTypeApiName": "MeshSite",
           "status": "ACTIVE"
         }
@@ -1199,7 +1397,7 @@
         "aliases": [],
         "apiName": "EnergyEmission",
         "datasources": [],
-        "description": "A committed emission record that exports mesh flow data to the kaname 要 energy domain mirror (out/energy-sos.kotoba.edn).",
+        "description": "An energy emission record emitted to the kaname 要 energy domain mirror for cross-domain aggregation.",
         "displayName": "Energy Emission",
         "icon": {
           "color": "#2D72D2",
@@ -1209,6 +1407,18 @@
         "pluralDisplayName": "",
         "primaryKey": "emissionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnergyEmission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1245,24 +1455,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emissionPath": {
+          "emittedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EmissionPath",
-            "rid": "ri.EnergyEmission.emissionPath",
+            "displayName": "EmittedAt",
+            "rid": "ri.EnergyEmission.emittedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emittedTimestamp": {
+          "emittedMw": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "EmittedTimestamp",
-            "rid": "ri.EnergyEmission.emittedTimestamp",
+            "displayName": "EmittedMw",
+            "rid": "ri.EnergyEmission.emittedMw",
             "status": {
               "type": "active"
             },
@@ -1293,36 +1503,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCommitted": {
+          "isMirrored": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCommitted",
-            "rid": "ri.EnergyEmission.isCommitted",
+            "displayName": "IsMirrored",
+            "rid": "ri.EnergyEmission.isMirrored",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "LinkCount",
-            "rid": "ri.EnergyEmission.linkCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnergyEmission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "siteCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SiteCount",
-            "rid": "ri.EnergyEmission.siteCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnergyEmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "siteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SiteId",
+            "rid": "ri.EnergyEmission.siteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceSiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSiteId",
+            "rid": "ri.EnergyEmission.sourceSiteId",
             "status": {
               "type": "active"
             },
@@ -1363,7 +1597,7 @@
     "FlowSimulation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,17 +1609,16 @@
           "apiName": "simulation",
           "cardinality": "MANY",
           "displayName": "simulation",
-          "linkTypeRid": "ri.FlowSimulation.simulation-covers-mesh.MeshSite",
-          "objectTypeApiName": "MeshSite",
+          "linkTypeRid": "ri.FlowSimulation.simulation-produces-report.ContingencyReport",
+          "objectTypeApiName": "ContingencyReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "analyzedSimulations",
-          "cardinality": "ONE",
-          "displayName": "analyzedSimulations",
-          "foreignKeyPropertyApiName": "reportId",
-          "linkTypeRid": "ri.ContingencyReport.report-analyzes-simulation.FlowSimulation",
-          "objectTypeApiName": "ContingencyReport",
+          "apiName": "simulationViaSimulationInformsPublication",
+          "cardinality": "MANY",
+          "displayName": "simulationViaSimulationInformsPublication",
+          "linkTypeRid": "ri.FlowSimulation.simulation-informs-publication.SocialPublication",
+          "objectTypeApiName": "SocialPublication",
           "status": "ACTIVE"
         }
       ],
@@ -1393,7 +1626,7 @@
         "aliases": [],
         "apiName": "FlowSimulation",
         "datasources": [],
-        "description": "A simulation run that models energy flow across the mesh network under a given scenario. Sim-only; never dispatches to hikari.",
+        "description": "A simulation run modelling aggregate energy flow across the mesh network under specified conditions.",
         "displayName": "Flow Simulation",
         "icon": {
           "color": "#2D72D2",
@@ -1403,6 +1636,18 @@
         "pluralDisplayName": "",
         "primaryKey": "simulationId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlowSimulation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1463,48 +1708,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isN1Compliant": {
+          "isN1Contingency": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsN1Compliant",
-            "rid": "ri.FlowSimulation.isN1Compliant",
+            "displayName": "IsN1Contingency",
+            "rid": "ri.FlowSimulation.isN1Contingency",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.FlowSimulation.reportId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlowSimulation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlowSimulation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RunTimestamp",
-            "rid": "ri.FlowSimulation.runTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scenarioName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScenarioName",
-            "rid": "ri.FlowSimulation.scenarioName",
+            "displayName": "SimulatedAt",
+            "rid": "ri.FlowSimulation.simulatedAt",
             "status": {
               "type": "active"
             },
@@ -1517,6 +1762,18 @@
             },
             "displayName": "SimulationId",
             "rid": "ri.FlowSimulation.simulationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SimulationName",
+            "rid": "ri.FlowSimulation.simulationName",
             "status": {
               "type": "active"
             },
@@ -1581,7 +1838,7 @@
     "MeshLink": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1599,10 +1856,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceSite",
+          "apiName": "targetSite",
           "cardinality": "MANY",
-          "displayName": "sourceSite",
-          "linkTypeRid": "ri.MeshLink.link-connects-sites.MeshSite",
+          "displayName": "targetSite",
+          "linkTypeRid": "ri.MeshLink.link-connects-site.MeshSite",
           "objectTypeApiName": "MeshSite",
           "status": "ACTIVE"
         }
@@ -1611,7 +1868,7 @@
         "aliases": [],
         "apiName": "MeshLink",
         "datasources": [],
-        "description": "A directed, capacity-bounded, lossy transmission link between two mesh sites. Links carry energy flow subject to physical transmission loss.",
+        "description": "A capacity-bounded, lossy energy transport link connecting two mesh sites.",
         "displayName": "Mesh Link",
         "icon": {
           "color": "#2D72D2",
@@ -1621,6 +1878,18 @@
         "pluralDisplayName": "",
         "primaryKey": "linkId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshLink.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capacityMw": {
             "dataType": {
               "type": "double"
@@ -1705,36 +1974,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastFlowUpdate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastFlowUpdate",
-            "rid": "ri.MeshLink.lastFlowUpdate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "linkId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "LinkId",
             "rid": "ri.MeshLink.linkId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "linkName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LinkName",
-            "rid": "ri.MeshLink.linkName",
             "status": {
               "type": "active"
             },
@@ -1753,12 +1998,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshLink.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshLink.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "siteId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SiteId",
             "rid": "ri.MeshLink.siteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceSiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSiteId",
+            "rid": "ri.MeshLink.sourceSiteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSiteId",
+            "rid": "ri.MeshLink.targetSiteId",
             "status": {
               "type": "active"
             },
@@ -1799,7 +2092,7 @@
     "MeshSite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1816,30 +2109,38 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetSites",
+          "apiName": "sourceSites",
           "cardinality": "ONE",
-          "displayName": "targetSites",
+          "displayName": "sourceSites",
           "foreignKeyPropertyApiName": "linkId",
-          "linkTypeRid": "ri.MeshLink.link-connects-sites.MeshSite",
+          "linkTypeRid": "ri.MeshLink.link-connects-site.MeshSite",
           "objectTypeApiName": "MeshLink",
           "status": "ACTIVE"
         },
         {
-          "apiName": "simulatedSites",
-          "cardinality": "ONE",
-          "displayName": "simulatedSites",
-          "foreignKeyPropertyApiName": "simulationId",
-          "linkTypeRid": "ri.FlowSimulation.simulation-covers-mesh.MeshSite",
-          "objectTypeApiName": "FlowSimulation",
+          "apiName": "siteViaSiteEmitsEnergy",
+          "cardinality": "MANY",
+          "displayName": "siteViaSiteEmitsEnergy",
+          "linkTypeRid": "ri.MeshSite.site-emits-energy.EnergyEmission",
+          "objectTypeApiName": "EnergyEmission",
           "status": "ACTIVE"
         },
         {
-          "apiName": "emittedSites",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "emittedSites",
-          "foreignKeyPropertyApiName": "emissionId",
-          "linkTypeRid": "ri.EnergyEmission.emission-exports-mesh.MeshSite",
-          "objectTypeApiName": "EnergyEmission",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.amime-mesh-flow-network-to-repository-anchor.MeshSite",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.amime-mesh-flow-network-to-canonical-parent.MeshSite",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2148,7 @@
         "aliases": [],
         "apiName": "MeshSite",
         "datasources": [],
-        "description": "A physical energy generation or consumption site connected to the amime mesh network. Sites are capacity-bounded nodes that import or export energy over mesh links.",
+        "description": "A physical energy site within the amime mesh network, representing a node in the multi-site flow topology.",
         "displayName": "Mesh Site",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2158,18 @@
         "pluralDisplayName": "",
         "primaryKey": "siteId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshSite.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capacityMw": {
             "dataType": {
               "type": "double"
@@ -1899,18 +2212,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MeshSite.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emissionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmissionId",
-            "rid": "ri.MeshSite.emissionId",
             "status": {
               "type": "active"
             },
@@ -1965,12 +2266,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastFlowUpdate": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastFlowUpdate",
-            "rid": "ri.MeshSite.lastFlowUpdate",
+            "displayName": "LastUpdated",
+            "rid": "ri.MeshSite.lastUpdated",
             "status": {
               "type": "active"
             },
@@ -1989,12 +2290,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "simulationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SimulationId",
-            "rid": "ri.MeshSite.simulationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshSite.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshSite.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2059,19 +2372,29 @@
     "SocialPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "publications",
+          "cardinality": "ONE",
+          "displayName": "publications",
+          "foreignKeyPropertyApiName": "simulationId",
+          "linkTypeRid": "ri.FlowSimulation.simulation-informs-publication.SocialPublication",
+          "objectTypeApiName": "FlowSimulation",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "SocialPublication",
         "datasources": [],
-        "description": "A social media publication record generated from mesh flow analysis, used for public communication of energy network status.",
+        "description": "A social update publication derived from mesh flow analysis, used for stakeholder communication.",
         "displayName": "Social Publication",
         "icon": {
           "color": "#2D72D2",
@@ -2081,6 +2404,18 @@
         "pluralDisplayName": "",
         "primaryKey": "publicationId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2129,24 +2464,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.SocialPublication.isPublished",
+            "displayName": "IsApproved",
+            "rid": "ri.SocialPublication.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platform": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Platform",
-            "rid": "ri.SocialPublication.platform",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2165,24 +2500,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationText": {
+          "publicationTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationText",
-            "rid": "ri.SocialPublication.publicationText",
+            "displayName": "PublicationTitle",
+            "rid": "ri.SocialPublication.publicationTitle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedTimestamp": {
+          "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedTimestamp",
-            "rid": "ri.SocialPublication.publishedTimestamp",
+            "displayName": "PublishedAt",
+            "rid": "ri.SocialPublication.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedSimulationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedSimulationId",
+            "rid": "ri.SocialPublication.relatedSimulationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPublication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SimulationId",
+            "rid": "ri.SocialPublication.simulationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "summaryText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SummaryText",
+            "rid": "ri.SocialPublication.summaryText",
             "status": {
               "type": "active"
             },
@@ -2219,54 +2602,176 @@
         "titleProperty": "publicationId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "amimeMeshFlowNetworkGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "amimeMeshFlowNetworkGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.amime-mesh-flow-network-to-repository-anchor.MeshSite",
+          "objectTypeApiName": "MeshSite",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "amimeMeshFlowNetworkDomainItems",
+          "cardinality": "MANY",
+          "displayName": "amimeMeshFlowNetworkDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.amime-mesh-flow-network-to-canonical-parent.MeshSite",
+          "objectTypeApiName": "MeshSite",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAmime",
-    "description": "Multi-site energy-flow mesh ontology modelling capacity-bounded, lossy inter-site transmission links, N-1 contingency chokepoints, and per-site import-dependence for the Energy Order system-of-systems",
+    "description": "Multi-site energy MESH flow-network ontology modelling capacity-bounded, lossy inter-site energy transport, N-1 contingency resilience, and per-site import-dependence for the Energy Order suite.",
     "displayName": "Amime Mesh Flow Network",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-amime-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
